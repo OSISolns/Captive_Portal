@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Legacy Clinics Guest Wi-Fi</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+  <!-- Background Image with Overlay -->
+  <div class="portal-background"></div>
+
+  <!-- Main Portal Container -->
+  <div class="portal-container">
+    <div class="portal-card">
+      <!-- Logo -->
+      <img src="assets/logo.png" alt="Legacy Clinics Logo" class="portal-logo">
+
+      <!-- Welcome Message -->
+      <h1>Welcome to Guest Wi-Fi</h1>
+      <p class="welcome-message">Please review and accept our terms to connect</p>
+
+      <!-- Portal Form -->
+      <!-- 
+        IMPORTANT: Replace placeholder variables with actual OPNsense template variables
+        Common variables:
+        - $PORTAL_ACTION$ = Form submission endpoint
+        - $PORTAL_REDIRURL$ = Redirect URL after authentication
+        - $PORTAL_ZONE$ = Zone identifier
+        - $PORTAL_CLIENTIP$ = Client IP address
+      -->
+      <form id="portal-form" method="POST" action="$PORTAL_ACTION$">
+        <!-- Hidden fields required by OPNsense -->
+        <input type="hidden" name="redirurl" value="$PORTAL_REDIRURL$">
+        <input type="hidden" name="zone" value="$PORTAL_ZONE$">
+
+        <!-- Connect Button (above T&Cs) -->
+        <button type="submit" id="connect-btn" class="btn btn-primary" disabled>
+          Connect to Wi-Fi
+        </button>
+      </form>
+
+      <!-- Terms & Conditions (Collapsible) -->
+      <div class="terms-container">
+        <label class="terms-label">Terms & Conditions</label>
+
+        <!-- Toggle Button -->
+        <button type="button" id="terms-toggle" class="terms-toggle">
+          <span>Click to read Terms & Conditions</span>
+          <span class="terms-toggle-icon collapsed">▼</span>
+        </button>
+
+        <!-- Collapsible Terms Box -->
+        <div class="terms-box collapsed" id="terms-box">
+          <h4>Legacy Clinics Guest Wi-Fi – Terms & Conditions</h4>
+          <p>By connecting, you agree to use this network responsibly and legally. This service is provided for
+            temporary guest access and may be monitored for security and performance.</p>
+
+          <h4>You must not:</h4>
+          <ul>
+            <li>Access or distribute illegal content</li>
+            <li>Attempt to hack, scan, disrupt, or bypass security controls</li>
+            <li>Use peer-to-peer torrenting or run servers/proxies</li>
+            <li>Access adult/explicit content or betting/gambling services</li>
+            <li>Send spam, malware, or phishing content</li>
+          </ul>
+
+          <h4>Session Policy</h4>
+          <p>Access is limited to 30 minutes per session (and may be limited per day depending on site policy).</p>
+          <p>You may be disconnected automatically when time expires.</p>
+
+          <h4>Privacy</h4>
+          <p>We may log device identifiers, connection times, and visited domains for security and troubleshooting. We
+            do not guarantee confidentiality on this network.</p>
+
+          <h4>Liability</h4>
+          <p>Legacy Clinics is not responsible for any loss, damage, or security issues resulting from use of this guest
+            network.</p>
+        </div>
+
+        <!-- Agreement Checkbox (below T&Cs) -->
+        <div class="checkbox-container">
+          <input type="checkbox" id="agree-checkbox" name="agree" required>
+          <label for="agree-checkbox">I agree to the Terms & Conditions</label>
+        </div>
+      </div>
+
+      <!-- Client Info -->
+      <div class="client-info">
+        Your device: <code>$PORTAL_CLIENTIP$</code>
+      </div>
+
+      <!-- Info Text -->
+      <p class="info-text">
+        This is a guest network. Some sites may be blocked for security.<br>
+        Need help? Contact our IT support.
+      </p>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="assets/portal.js"></script>
+</body>
+
+</html>

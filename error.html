@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Error - Legacy Clinics Guest Wi-Fi</title>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+    <!-- Background Image with Overlay -->
+    <div class="portal-background"></div>
+
+    <!-- Main Portal Container -->
+    <div class="portal-container">
+        <div class="portal-card">
+            <!-- Logo -->
+            <img src="assets/logo.png" alt="Legacy Clinics Logo" class="portal-logo">
+
+            <!-- Error Container -->
+            <div class="error-container">
+                <!-- Error Icon -->
+                <div class="error-icon">⚠</div>
+
+                <!-- Error Title -->
+                <h1 class="error-title">Connection Error</h1>
+
+                <!-- Error Message -->
+                <!-- 
+          IMPORTANT: Replace $PORTAL_MESSAGE$ with actual OPNsense error message variable
+          You can customize this based on different error types
+        -->
+                <p class="error-message">
+                    $PORTAL_MESSAGE$
+                </p>
+
+                <!-- Error Alert -->
+                <div class="alert alert-error">
+                    <strong>Common Issues:</strong><br>
+                    • You must agree to the Terms & Conditions<br>
+                    • Your session may have expired<br>
+                    • Network authentication failed<br>
+                    • Maximum users reached
+                </div>
+
+                <!-- Retry Button -->
+                <a href="index.html" class="btn btn-primary" style="margin-bottom: 1rem;">
+                    Try Again
+                </a>
+
+                <!-- Secondary Action -->
+                <a href="$PORTAL_REDIRURL$" class="btn btn-secondary">
+                    Return to Original Page
+                </a>
+
+                <!-- Client Info -->
+                <div class="client-info">
+                    Your device: <code>$PORTAL_CLIENTIP$</code>
+                </div>
+
+                <!-- Support Info -->
+                <p class="info-text">
+                    Need assistance? Please contact IT support at the reception desk<br>
+                    or call our help line for technical support.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="assets/portal.js"></script>
+</body>
+
+</html>

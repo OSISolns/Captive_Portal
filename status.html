@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Connected - Legacy Clinics Guest Wi-Fi</title>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+    <!-- Background Image with Overlay -->
+    <div class="portal-background"></div>
+
+    <!-- Main Portal Container -->
+    <div class="portal-container">
+        <div class="portal-card">
+            <!-- Logo -->
+            <img src="assets/logo.png" alt="Legacy Clinics Logo" class="portal-logo">
+
+            <!-- Status Container -->
+            <div class="status-container">
+                <!-- Status Icon -->
+                <div class="status-icon connected">✓</div>
+
+                <!-- Status Title -->
+                <h1 class="status-title">Connected</h1>
+                <p class="status-subtitle">You're now connected to Legacy Clinics Guest Wi-Fi</p>
+
+                <!-- Countdown Timer -->
+                <div class="timer-container">
+                    <div class="timer-label">Time Remaining</div>
+                    <div id="timer-display" class="timer-display">30:00</div>
+                    <div id="timer-message" class="timer-message">
+                        You will be disconnected automatically when time reaches 0:00
+                    </div>
+                </div>
+
+                <!-- Info Alert -->
+                <div class="alert alert-info">
+                    <strong>Session Information:</strong><br>
+                    Your session is limited to 30 minutes. Please save your work before the timer expires. You can
+                    disconnect manually at any time using the button below.
+                </div>
+
+                <!-- Disconnect Button -->
+                <!-- 
+          IMPORTANT: Replace $PORTAL_LOGOUT$ with actual OPNsense logout URL
+          Common variables:
+          - $PORTAL_LOGOUT$ = Logout endpoint URL
+        -->
+                <a href="$PORTAL_LOGOUT$" id="disconnect-btn" class="btn btn-danger">
+                    Disconnect
+                </a>
+
+                <!-- Client Info -->
+                <div class="client-info">
+                    Your device: <code>$PORTAL_CLIENTIP$</code>
+                </div>
+
+                <!-- Info Text -->
+                <p class="info-text">
+                    This is a guest network with content filtering for security.<br>
+                    Illegal content, torrenting, and malicious activities are prohibited.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="assets/portal.js"></script>
+</body>
+
+</html>
